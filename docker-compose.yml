@@ -1,0 +1,18 @@
+services:
+  # Servidor Backend Express (Proxy INE)
+  backend:
+    build: ./backend
+    container_name: mortalidad-backend
+    ports:
+      - "3001:3001"
+    restart: unless-stopped
+
+  # Aplicación React con Nginx
+  frontend:
+    build: ./frontend
+    container_name: mortalidad-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
